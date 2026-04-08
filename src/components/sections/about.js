@@ -129,9 +129,7 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <div>
-            <p>
-              Hi! I am Sanidhya! 
-            </p>
+           
             <p>
             My academic and professional journey has been guided by a deep fascination with computer science and programming. 
             I am driven by the desire to conduct research with the ultimate aim of building robust, production-quality systems.
