@@ -2,11 +2,12 @@ import { css } from 'styled-components';
 
 const variables = css`
   :root {
+  
+   
     --dark-navy: #13b2d6;
     --navy: #13b2d6;
-    --light-navy: #1aa9a2;
+    --light-navy: #0d8fb7;
     --lightest-navy: #4fc2da;
-    --navy-shadow: rgba(2, 12, 27, 0.7);
     --dark-slate: #495670;
     --slate: #000000;
     --light-slate: #000000;
@@ -14,7 +15,7 @@ const variables = css`
     --white: #0b2d5c;
     --green: #0f68bb;
     --green-tint: rgba(100, 255, 218, 0.1);
-    --pink: #e8e074;
+    --pink: #317fbb;
     --blue: #57cbff;
 
     --font-sans: 'Calibre', 'Inter', 'San Francisco', 'SF Pro Text', -apple-system, system-ui,
