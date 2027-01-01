@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanidhya • Software Engineer</title>
+<meta name="description" content="Software engineer and USC computer science graduate student working on AI infrastructure, retrieval and full-stack applications.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1014;--fg:#f4f6f6;--soft:#aebac4;--line:#283237;--accent:#8df2ce;--panel:#11191e}
+:root.light{color-scheme:light;--bg:#f7f8f5;--fg:#102428;--soft:#47585d;--line:#ced9d5;--accent:#006751;--panel:white}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main,header,footer{width:min(1180px,88%);margin:auto}
+a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s,transform .2s}
+button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,nav,.row,footer,.brand,.actions,.label{display:flex;align-items:center;gap:24px}
+header,footer,.row{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-size:20px;font-weight:650;letter-spacing:-.7px}
+.brand svg{width:35px;color:var(--accent)}
+nav{gap:34px;color:var(--soft);font-size:15px}
+.btn,.circle{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);padding:12px 20px;font-size:15px;font-weight:550;border-radius:9px}
+.btn:hover,.circle:hover{border-color:var(--accent);transform:translateY(-2px)}
+.circle{width:40px;height:40px;padding:0;border-radius:50%;font-size:21px}
+header .btn{padding:9px 17px;color:var(--fg)}
+.primary,.primary:hover{background:var(--accent);color:var(--bg)}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(54px,6vw,95px) 0}
+.label,small,.tags{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);gap:10px}
+.label:before{content:"";width:24px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(64px,7.8vw,108px);line-height:1.07;letter-spacing:-.075em;margin:20px 0 12px;font-weight:650}
+em{color:var(--accent);font-style:normal}
+h2{font-size:clamp(32px,3.4vw,46px);line-height:1.15;letter-spacing:-.05em;font-weight:570}
+h3{font-size:25px;letter-spacing:-.035em;line-height:1.25}
+p{color:var(--soft);max-width:54ch;margin:15px 0}
+.intro{font-size:clamp(23px,2.3vw,32px);letter-spacing:-.04em;line-height:1.3;font-weight:500}
+.hero p{font-size:18px;max-width:46ch;margin:21px 0 30px}
+.actions{gap:14px;flex-wrap:wrap}
+.social{display:flex;gap:24px;margin-top:30px;color:var(--soft);font-size:14px}
+.stage{position:relative;background:radial-gradient(ellipse,#31d7b015,transparent 68%)}
+canvas{width:100%;display:block;aspect-ratio:1.14}
+#motion{position:absolute;bottom:0;right:0;font:14px monospace}
+section:not(.hero){border-top:1px solid var(--line);padding:64px 0 78px}
+.row a,article a,footer a{font-size:15px;color:var(--accent)}
+.row a:hover,article a:hover,footer a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px}
+article{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.art{height:185px;background:#0e2426;overflow:hidden}
+.art svg{display:block;width:100%;height:100%}
+.copy{padding:25px;flex:1;display:flex;flex-direction:column}
+.tags{font-size:11px;letter-spacing:1px;margin-bottom:12px}
+.copy p{margin-bottom:24px}
+.copy a{margin-top:auto}
+.split{display:grid;grid-template-columns:1fr 1.7fr;gap:34px}
+.entry+.entry{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+small{display:block;margin-bottom:9px}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--soft)}
+#contact a{font-size:clamp(20px,3vw,36px);letter-spacing:-.035em;color:var(--accent)}
+#contact h2{margin-bottom:24px}
+@media(max-width:920px){
+.grid{grid-template-columns:1fr}.art{height:215px}nav{gap:18px}
+.hero{grid-template-columns:60% 40%}.split{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+header{flex-wrap:wrap;height:auto;padding:18px 0;gap:17px}
+nav{order:3;width:100%;justify-content:space-between;font-size:14px}
+header .btn{padding:8px 12px}.hero{display:block;padding:48px 0 22px}
+h1{font-size:15vw}.hero p{font-size:16px}.stage{max-width:340px;margin:14px auto 0}
+.actions{gap:10px}.btn{font-size:14px;padding:12px 14px}.row{align-items:start;flex-wrap:wrap;gap:12px}
+section:not(.hero){padding:42px 0}.copy{padding:21px}.art{height:170px}.social{gap:18px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="#top" class="brand"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 2 37 12V32L20 42 3 32V12Z"/><path d="M27 16 20 12 13 16V19L27 25V28L20 32 13 28"/></svg>Sanidhya</a>
+<nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="actions"><button class="circle" id="theme" aria-label="Switch to light theme">☼</button><a class="btn" href="https://sanidhya-portfolio-chi.vercel.app/MyResume.pages.pdf">Resume ↗</a></div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="label">Software engineer</div>
+<h1>Sanidhya<em>.</em></h1>
+<div class="intro">I build tools for AI systems.</div>
+<p>I’m a computer science graduate student at USC and a former developer at Conga. My work spans model serving, document search and full-stack applications.</p>
+<div class="actions"><a class="btn primary" href="#projects">View work <span>↓</span></a><a class="btn" href="https://www.youtube.com/watch?v=TOfTUvGPXs4"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1 12 7.5 1 14Z"/></svg>Video resume</a></div>
+<div class="social"><a href="https://github.com/ReallySanidhya">GitHub ↗</a><a href="https://www.linkedin.com/in/ssanidhy/">LinkedIn ↗</a><a href="mailto:reallysanidhya@gmail.com">Email ↗</a></div>
+</div>
+<div class="stage"><canvas aria-hidden="true"></canvas><button class="circle" id="motion" aria-label="Pause animation">Ⅱ</button></div>
+</section>
+<section id="projects">
+<div class="row"><h2>Selected work</h2><a href="https://github.com/ReallySanidhya?tab=repositories">All repositories ↗</a></div>
+<div class="grid">
+<article><div class="art"></div><div class="copy"><div class="tags">AI infrastructure</div><h3>InferGuard</h3><p>Reproduce a backlog of LLM requests, trace configuration drift and compare recovery policies under load.</p><a href="https://github.com/ReallySanidhya/InferGuard">Explore InferGuard ↗</a></div></article>
+<article><div class="art"></div><div class="copy"><div class="tags">Information retrieval</div><h3>Insight Docs</h3><p>Ask questions about a PDF and check the answer against cited passages. FAISS retrieves relevant text for a local Llama 3 model.</p><a href="https://github.com/ReallySanidhya/InsightDocs">Explore Insight Docs ↗</a></div></article>
+<article><div class="art"></div><div class="copy"><div class="tags">Machine learning</div><h3>Retail Demand Forecasting</h3><p>Forecast weekly sales and explore predictions in an interactive dashboard backed by a deployed API.</p><a href="https://github.com/ReallySanidhya/retail-demand-forecasting">Explore forecasting ↗</a></div></article>
+</div>
+</section>
+<section class="split" id="jobs"><h2>Experience</h2><div>
+<div class="entry"><small>Mar 2025 – Aug 2025</small><h3>Software Developer · Conga</h3><p>I wrote Apex logic for pricing and product configuration, investigated issues in Grafana and coordinated releases through Bitbucket.</p></div>
+<div class="entry"><small>Jul 2023 – Mar 2025</small><h3>Associate Developer · Conga</h3><p>I automated over 189 transaction test scenarios using Selenium and TestNG and logged and triaged more than 900 Jira tickets.</p></div>
+<div class="entry"><small>Jan 2023 – Jul 2023</small><h3>Project Trainee · Conga</h3><p>I used SQL and Salesforce queries to prepare test data for manual and automated checks.</p></div>
+</div></section>
+<section class="split" id="about"><h2>About me</h2><div>
+<h3>From Bengaluru to Los Angeles</h3><p>At Conga, I learned how much you can uncover by following a single transaction through a system. Today I’m interested in what happens when AI applications slow down, and how people can check the answers they get.</p>
+<p>Outside software, I spend time mixing audio and jamming with other musicians.</p>
+<div class="entry" id="education"><small>Aug 2025 – May 2027 · Expected</small><h3>University of Southern California</h3><p>MS in Computer Science · Viterbi School of Engineering</p></div>
+<div class="entry"><small>2019 – 2023</small><h3>MS Ramaiah University of Applied Sciences</h3><p>BTech in Computer Science and Engineering</p></div>
+</div></section>
+<section id="contact"><h2>Let’s talk.</h2><a href="mailto:reallysanidhya@gmail.com">reallysanidhya@gmail.com ↗</a></section>
+</main>
+<footer>Sanidhya <a href="#top">Back to top ↑</a></footer>
+<script>
+const theme=document.querySelector('#theme'),motion=document.querySelector('#motion');
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let light=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
+let time=0,last=0,frame;
+const {sin,cos,PI}=Math;
+// A torus knot drawn as closely spaced rings of light.
+function render(){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.save();ctx.translate(w*.5,h*.52);ctx.scale(w/8,w/8);
+ ctx.rotate(-.29);
+ const rings=[];
+ function point(t){
+  const r=2+.83*cos(3*t+time);
+  return [r*cos(2*t),r*sin(2*t),1.25*sin(3*t+time)];
+ }
+ for(let i=0;i<340;i++){
+  const t=2*PI*i/340,[x,y,z]=point(t),[a,b,c]=point(t+.002);
+  rings.push({x,y,z,angle:Math.atan2(b-y,a-x),ratio:Math.abs(c-z)/Math.hypot(a-x,b-y,c-z)});
+ }
+ rings.sort((a,b)=>a.z-b.z);
+ ctx.lineWidth=.009;
+ for(const {x,y,z,angle,ratio} of rings){
+  const k=(z+1.25)/2.5;
+  ctx.beginPath();ctx.ellipse(x,y,.62*ratio,.62,angle,0,PI*2);
+  ctx.fillStyle=light?'#f7f8f54d':'#0b101449';ctx.fill();
+  ctx.strokeStyle=light?'hsl('+(210-50*k)+' 70% '+(61-32*k)+'%)':'hsl('+(220-60*k)+' 88% '+(31+48*k)+'%)';
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+function tick(now){
+ if(now-last>40){time+=Math.min(now-last,80)*.00024;last=now;render()}
+ frame=requestAnimationFrame(tick);
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ motion.textContent=playing?'Ⅱ':'▷';
+ motion.setAttribute('aria-label',playing?'Pause animation':'Play animation');
+ if(playing&&visible) frame=requestAnimationFrame(tick);
+}
+new ResizeObserver(()=>{
+ canvas.width=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));canvas.height=Math.round(canvas.width/1.14);render()
+}).observe(canvas);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
+motion.onclick=()=>{playing=!playing;sync()};
+theme.onclick=()=>{
+ light=document.documentElement.classList.toggle('light');
+ theme.textContent=light?'☾':'☼';theme.setAttribute('aria-label','Switch to '+(light?'dark':'light')+' theme');render()
+};
+document.querySelectorAll('.art').forEach((box,i)=>{
+ const color=['#8df2ce','#b9afff','#ffb681'][i];
+ box.style.background=['#0d2928','#201e39','#32221d'][i];
+ let shapes='';
+ for(let n=0;n<32;n++){
+  let x=18+n*11,y=96+32*sin(n*.24)-n*1.3;
+  if(i===0)shapes+='<path d="M'+x+' 93v-'+(6+64*Math.exp(-((n-16)**2)/81)*Math.abs(cos(n*.32)))+'" stroke-width="5" stroke-linecap="round" transform="translate(0 3)"/>';
+  if(i===1&&n<9)shapes+='<rect x="'+(78+n*12)+'" y="'+(70-n*6)+'" width="131" height="90" rx="6" fill="#211f3d" transform="skewY(-9) translate(0 28)"/>';
+  if(i===2)shapes+='<path d="M'+x+' 165V'+y+'" stroke-width="6" opacity=".35"/><circle cx="'+x+'" cy="'+y+'" r="2"/>';
+ }
+ if(i===0)shapes+='<g transform="translate(0 192) scale(1 -1)" opacity=".48">'+shapes+'</g>';
+ if(i===1)shapes+='<path d="M197 44l82 -13m-82 28 64 -10m-64 27 80 -13m-80 28 44 -7" stroke-width="4"/>';
+ box.innerHTML='<svg aria-hidden="true" viewBox="0 0 380 190" fill="none" stroke="'+color+'">'+shapes+'</svg>';
+});
+</script>
+</body></html>
