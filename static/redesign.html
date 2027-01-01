@@ -212,34 +212,89 @@ const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 let light=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
 let time=0,last=0,frame;
 const {sin,cos,PI}=Math;
-// A torus knot drawn as closely spaced rings of light.
+// Project a moving height field into a stack of illuminated contours.
+let aimX=0,aimY=0,turn=0,tilt=0;
+canvas.onpointermove=e=>{
+ const r=canvas.getBoundingClientRect();
+ aimX=(e.clientX-r.left)/r.width-.5;
+ aimY=(e.clientY-r.top)/r.height-.5;
+};
+canvas.onpointerleave=canvas.onpointercancel=()=>{aimX=aimY=0};
 function render(){
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
- ctx.save();ctx.translate(w*.5,h*.52);ctx.scale(w/8,w/8);
- ctx.rotate(-.29);
- const rings=[];
- function point(t){
-  const r=2+.83*cos(3*t+time);
-  return [r*cos(2*t),r*sin(2*t),1.25*sin(3*t+time)];
+ if(!canvas.width)return;
+ const t=time, size=canvas.width/600;
+ const {exp,pow}=Math;
+ ctx.save();ctx.scale(size,size);
+ ctx.clearRect(0,0,600,530);
+ const colors=light?['#4447ac','#1765a7','#008085','#006747']:['#7972fb','#488cff','#38dace','#bcffe0'];
+ const ink=light?'#f7f8f5':'#0b1014';
+ const angle=.42+.13*sin(t*.33)+turn*.53,ca=cos(angle),sa=sin(angle);
+ const pitch=.38+tilt*.2;
+ const project=(x,z,y)=>[300+x*ca-z*sa,337+(x*sa+z*ca)*pitch-y];
+ function line(x,y,u,v){
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
  }
- for(let i=0;i<340;i++){
-  const t=2*PI*i/340,[x,y,z]=point(t),[a,b,c]=point(t+.002);
-  rings.push({x,y,z,angle:Math.atan2(b-y,a-x),ratio:Math.abs(c-z)/Math.hypot(a-x,b-y,c-z)});
+ function dot(x,y,r){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill();
  }
- rings.sort((a,b)=>a.z-b.z);
- ctx.lineWidth=.009;
- for(const {x,y,z,angle,ratio} of rings){
-  const k=(z+1.25)/2.5;
-  ctx.beginPath();ctx.ellipse(x,y,.62*ratio,.62,angle,0,PI*2);
-  ctx.fillStyle=light?'#f7f8f54d':'#0b101449';ctx.fill();
-  ctx.strokeStyle=light?'hsl('+(210-50*k)+' 70% '+(61-32*k)+'%)':'hsl('+(220-60*k)+' 88% '+(31+48*k)+'%)';
-  ctx.stroke();
+ // Fine dust drifts above the surface on fixed, deterministic paths.
+ for(let i=1;i<=240;i++){
+  const phase=i*17.23+t*.48, x=300+244*sin(i*78.1)*cos(i*4.12)+turn*24;
+  const y=245+165*sin(i*38.21)+10*cos(phase)+tilt*14;
+  ctx.fillStyle=colors[i%4];ctx.globalAlpha=.34+.23*sin(phase);
+  dot(x,y,i%11===0?1.55:.8);
  }
+ // A sparse reference grid beneath the ridgelines.
+ ctx.strokeStyle=colors[1];ctx.lineWidth=.65;ctx.globalAlpha=.24;
+ for(let j=-8;j<=8;j++){
+  line(...project(j*25,-180,-26),...project(j*25,180,-26));
+  line(...project(-200,j*22.5,-26),...project(200,j*22.5,-26));
+ }
+ const gradient=ctx.createLinearGradient(70,370,340,97);
+ colors.forEach((c,i)=>gradient.addColorStop(i/3,c));
+ const peaks=[];
+ const rows=84,cols=144;
+ for(let j=0;j<=rows;j++){
+  const z=j*360/rows-180;
+  const edge=sin(PI*j/rows);
+  const pts=[];
+  for(let i=0;i<=cols;i++){
+   const x=i*400/cols-200;
+   const ridge=x+27*sin(z*.033+t*.72)+11*sin(z*.078-t);
+   const a=(ridge+23-30*sin(t*.53))/75,b=(z+25)/110;
+   const c=(x-105+20*cos(z*.04+t))/52,d=(z-32)/75;
+   const e=(x+122+12*cos(z*.05-t))/48,f=(z-34)/80;
+   const ripple=sin(.055*x+.037*z+t)*8+cos(.09*z-.025*x-t*.7)*6+sin(.13*x+.04*z+t)*3;
+   const height=pow(Math.max(0,sin(PI*i/cols)*edge),.58)*
+     ((212+17*sin(t))*exp(-a*a-b*b)+132*exp(-c*c-d*d)+111*exp(-e*e-f*f)+ripple+8);
+   pts.push(project(x,z,height));
+  }
+  ctx.beginPath();ctx.moveTo(...pts[0]);
+  for(let i=1;i<=cols;i++)ctx.lineTo(...pts[i]);
+  ctx.strokeStyle=gradient;ctx.lineWidth=j%7===0?1.45:.84;
+  ctx.globalAlpha=j%7===0?.95:.66;ctx.stroke();
+  ctx.lineTo(...project(200,z,-1));ctx.lineTo(...project(-200,z,-1));
+  ctx.closePath();ctx.fillStyle=ink;ctx.globalAlpha=.36;ctx.fill();
+  ctx.fillStyle=gradient;ctx.globalAlpha=.85;
+  const radius=j%7===0?1.05:.7;
+  for(let k=0;k<=cols;k+=4)ctx.fillRect(pts[k][0]-radius,pts[k][1]-radius,radius*2,radius*2);
+  if(j%14===7)peaks.push(pts[18+((j*7)%107)]);
+ }
+ peaks.forEach(([x,y],i)=>{
+  const v=y-35-27*(1+sin(t*.8+i*7));
+  ctx.strokeStyle=ctx.fillStyle=colors[3];
+  ctx.globalAlpha=.58;ctx.lineWidth=.8;line(x,y,x,v);
+  ctx.globalAlpha=.13;dot(x,v,7+2*sin(i+t));
+  ctx.globalAlpha=.98;dot(x,v,2.4);dot(x,y,1.7);
+ });
  ctx.restore();
 }
 function tick(now){
- if(now-last>40){time+=Math.min(now-last,80)*.00024;last=now;render()}
+ if(now-last>40){
+  time+=Math.min(now-last,80)*.00063;
+  turn+=(aimX-turn)*.1;tilt+=(aimY-tilt)*.1;
+  last=now;render();
+ }
  frame=requestAnimationFrame(tick);
 }
 function sync(){
