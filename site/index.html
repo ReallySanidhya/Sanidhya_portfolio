@@ -39,7 +39,25 @@ p{color:var(--soft);max-width:54ch;margin:15px 0}
 .actions{gap:14px;flex-wrap:wrap}
 .social{display:flex;gap:24px;margin-top:30px;color:var(--soft);font-size:14px}
 .stage{position:relative;background:radial-gradient(ellipse,#31d7b015,transparent 68%)}
-canvas{width:100%;display:block;aspect-ratio:1.14}
+.stage canvas{width:100%;display:block;aspect-ratio:1.14}
+body{isolation:isolate}
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:radial-gradient(ellipse 45% 54% at 102% 40%,#0dd6b91a,transparent),
+ radial-gradient(ellipse 50% 48% at 52% 85%,#5254f014,transparent),
+ radial-gradient(ellipse 34% 46% at 0 84%,#00abb61c,transparent)}
+.backdrop canvas{width:100%;height:100%;display:block;
+ mask-image:linear-gradient(90deg,#000,#0002 17%,#0001 35%,#0006 50%,#0001 68%,#0003 84%,#000)}
+.light .backdrop{opacity:.65}
+.experience-total{margin-top:30px;border-left:2px solid var(--accent);padding-left:18px}
+.experience-total strong{display:block;color:var(--accent);font-size:clamp(24px,2.25vw,32px);letter-spacing:-.04em;font-weight:550;line-height:1.25}
+.experience-total p{max-width:29ch;margin:6px 0 0;font-size:15px}
+@media(max-width:920px){
+ .experience-total{margin-top:20px}
+ .experience-total p{max-width:none}
+}
+@media(max-width:740px){
+ .backdrop canvas{opacity:.72;mask-image:linear-gradient(90deg,#000,#0002 20%,#0001 50%,#0002 80%,#000)}
+}
 
 section:not(.hero){border-top:1px solid var(--line);padding:64px 0 78px}
 .row a,article a,footer a{font-size:15px;color:var(--accent)}
@@ -158,7 +176,6 @@ nav a[aria-current]{color:var(--accent)}
 .morph{display:flex;align-items:center;justify-content:center;width:fit-content;margin:0 auto;color:var(--soft);border:1px solid var(--line);background:var(--panel);border-radius:24px}
 .morph button{width:44px;height:40px;border-radius:24px;font-size:18px}
 .morph button:hover{background:var(--line)}
-.morph span{text-align:center;min-width:82px;font:12px ui-monospace,Menlo,monospace}
 #motion{font:14px monospace;border-left:1px solid var(--line);border-radius:0 24px 24px 0}
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
 .filters button{border-radius:24px;border:1px solid var(--line);padding:9px 16px;font-size:14px}
@@ -203,6 +220,7 @@ html:has(dialog[open]){overflow:hidden}
 </style>
 </head>
 <body id="top">
+<div class="backdrop" aria-hidden="true"><canvas></canvas></div>
 <header>
 <a href="#top" class="brand"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 2 37 12V32L20 42 3 32V12Z"/><path d="M27 16 20 12 13 16V19L27 25V28L20 32 13 28"/></svg>Sanidhya</a>
 <nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -222,7 +240,6 @@ html:has(dialog[open]){overflow:hidden}
 <div class="stage"><canvas aria-hidden="true"></canvas>
 <div class="morph" role="group" aria-label="Particle animation">
 <button id="previousShape" aria-label="Previous shape">←</button>
-<span id="shapeName">Sphere</span>
 <button id="nextShape" aria-label="Next shape">→</button>
 <button id="motion" aria-label="Pause animation">Ⅱ</button>
 </div></div>
@@ -279,7 +296,15 @@ html:has(dialog[open]){overflow:hidden}
 </article>
 </div></section>
 <dialog aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button class="circle" aria-label="Close preview">×</button></div><img alt=""></dialog>
-<section class="split" id="jobs"><h2>Experience</h2><div>
+<section class="split" id="jobs">
+<div>
+<h2>Experience</h2>
+<aside class="experience-total">
+<strong>About 4 years</strong>
+<p>Combined experience in software development, research and a data science internship.</p>
+</aside>
+</div>
+<div>
 <div class="entry"><small>Feb 2026 - Present</small><h3>Research Assistant · USC</h3>
 <p>I built a Python pipeline to detect frustration in WildChat conversations and ran 500+ agent simulations in parallel with Slurm to benchmark multi-turn conversations.</p>
 <p>For Athena, I implemented parts of the reasoning-action graph that connects writers’ spoken thoughts with their drafts. The system detects six types of reasoning gaps and achieved an F1 score of 0.78.</p></div>
@@ -324,12 +349,14 @@ html:has(dialog[open]){overflow:hidden}
 </div>
 </dialog>
 <footer>Sanidhya <a href="#top">Back to top ↑</a></footer>
+<script src="/waves.js"></script>
 <script>
 const theme=document.querySelector('#theme'),motion=document.querySelector('#motion');
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-let light=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
+const canvas=document.querySelector('.stage canvas'),ctx=canvas.getContext('2d');
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let light=false,playing=!motionPreference.matches,visible=true;
+const drawBackdrop=window.createBackdrop?.(document.querySelector('.backdrop canvas')) ?? (()=>{});
 let time=0,last=0,frame;
-const shapeNames=['Sphere','Knot','Möbius','Flower'],shapeName=document.getElementById('shapeName');
 function changeShape(step){
  const phase=time/4.6;
  const index=floor(phase)+(phase%1>.755?1:0);
@@ -369,8 +396,6 @@ function render(){
  c.translate(canvas.width/2,canvas.height/2);c.scale(canvas.height/520,canvas.height/520);
  const ink=(d=0,l=0)=>'hsl('+(191-33*d)+' 78% '+((light?34:62)+d*10+l)+'%)';
   const phase=t/4.6,index=floor(phase)%4,f=ease(clamp((phase%1-.51)/.49));
-  const name=shapeNames[(index+(f>.5?1:0))%4];
-  if(shapeName.textContent!==name)shapeName.textContent=name;
   const palette=Array.from({length:32},(_,i)=>ink(i/16-1,3));
   const cloud=[];
   let edge=0;
@@ -399,20 +424,23 @@ function render(){
  c.restore();
 }
 function tick(now){
- if(now-last>=32){time+=min(now-last,80)*.001;last=now;render()}
+ drawBackdrop(now);
+ if(visible&&now-last>=32){time+=min(now-last,80)*.001;last=now;render()}
  frame=requestAnimationFrame(tick);
 }
 function sync(){
  cancelAnimationFrame(frame);
  motion.textContent=playing?'Ⅱ':'▷';
  motion.setAttribute('aria-label',playing?'Pause animation':'Play animation');
- if(playing&&visible) frame=requestAnimationFrame(tick);
+ if(playing&&!document.hidden) frame=requestAnimationFrame(tick);
 }
 new ResizeObserver(()=>{
  canvas.width=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));canvas.height=Math.round(canvas.width/1.14);render()
 }).observe(canvas);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
 motion.onclick=()=>{playing=!playing;sync()};
+document.addEventListener('visibilitychange',sync);
+motionPreference.addEventListener('change',e=>{playing=!e.matches;sync()});
 theme.onclick=()=>{
  light=document.documentElement.classList.toggle('light');
  theme.textContent=light?'☾':'☼';theme.setAttribute('aria-label','Switch to '+(light?'dark':'light')+' theme');render()
