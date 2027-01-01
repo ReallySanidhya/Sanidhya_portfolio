@@ -40,7 +40,7 @@ p{color:var(--soft);max-width:54ch;margin:15px 0}
 .social{display:flex;gap:24px;margin-top:30px;color:var(--soft);font-size:14px}
 .stage{position:relative;background:radial-gradient(ellipse,#31d7b015,transparent 68%)}
 canvas{width:100%;display:block;aspect-ratio:1.14}
-#motion{position:absolute;bottom:0;right:0;font:14px monospace}
+
 section:not(.hero){border-top:1px solid var(--line);padding:64px 0 78px}
 .row a,article a,footer a{font-size:15px;color:var(--accent)}
 .row a:hover,article a:hover,footer a:hover{text-decoration:underline}
@@ -125,7 +125,7 @@ nav{gap:8px;font-size:13px}
 .hero>div:first-child{position:relative;z-index:1}
 .hero p{max-width:42ch}
 .stage{width:min(49vw,775px);justify-self:center;margin-left:6%;background:radial-gradient(ellipse,#23eab21a,transparent 67%)}
-#motion{right:8%;bottom:4%}
+
 @media(min-width:741px){
  .hero{grid-template-columns:43% 57%}
  h1{font-size:min(7.1vw,98px)}
@@ -143,31 +143,102 @@ nav{gap:8px;font-size:13px}
  .hero p{margin:4px 0 22px}
  .hero .social{margin-top:18px}
 }
+
+[hidden]{display:none!important}
+:root{scroll-padding-top:78px}
+header{height:76px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(14px);z-index:4}
+header:before{content:"";position:absolute;bottom:-1px;left:0;height:2px;background:var(--accent);width:100%;transform:scaleX(var(--read,0));transform-origin:left}
+nav a[aria-current]{color:var(--accent)}
+.available{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-size:clamp(13px,1.15vw,16px);font-weight:550;line-height:1.4}
+.available:hover{text-decoration:underline;text-underline-offset:4px}
+.available span{width:8px;height:8px;flex:none;background:currentColor;border-radius:50%;margin-left:5px;box-shadow:0 0 0 4px #54dcaa24}
+.hero p{margin:18px 0 12px}
+.hero .start{font-size:16px;color:var(--fg);margin:0 0 24px}
+.start strong{color:var(--accent);white-space:nowrap}
+.morph{display:flex;align-items:center;justify-content:center;width:fit-content;margin:0 auto;color:var(--soft);border:1px solid var(--line);background:var(--panel);border-radius:24px}
+.morph button{width:44px;height:40px;border-radius:24px;font-size:18px}
+.morph button:hover{background:var(--line)}
+.morph span{text-align:center;min-width:82px;font:12px ui-monospace,Menlo,monospace}
+#motion{font:14px monospace;border-left:1px solid var(--line);border-radius:0 24px 24px 0}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+.filters button{border-radius:24px;border:1px solid var(--line);padding:9px 16px;font-size:14px}
+.filters button[aria-pressed=true]{color:var(--bg);background:var(--accent)}
+#count{margin-left:auto;font-size:14px;color:var(--soft)}
+.projects{margin-top:20px}
+article{transition:border-color .25s}
+article:hover,article:focus-within{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+html:has(dialog[open]){overflow:hidden}
+#resume{padding:0;width:min(960px,95vw);max-width:95vw;max-height:92dvh}
+#resume[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;padding:12px 16px;gap:10px;flex-wrap:wrap}
+.bar strong{margin-right:auto}
+.bar a,.bar button:not(.circle){font-size:14px;border:1px solid var(--line);padding:8px 14px;border-radius:7px}
+.bar .primary:hover{color:var(--bg);text-decoration:underline}
+.paper{overflow:auto;background:white;overscroll-behavior:contain}
+.paper:focus-visible{outline-offset:-3px;outline-color:#167b6b}
+.paper img{display:block;width:100%;max-width:none;max-height:none;height:auto;border-radius:0;cursor:zoom-in}
+.paper.zoomed img{width:max(175%,900px);cursor:zoom-out}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #54dcaa25}55%{box-shadow:0 0 0 7px #54dcaa08}}
+ @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .available span{animation:pulse 2.6s ease-in-out 3}
+ dialog[open],article:not([hidden]){animation:enter .32s ease-out}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:740px){
+ header{height:auto;padding:11px 0;gap:10px}
+ :root{scroll-padding-top:100px}
+ .hero .start{order:0;margin:12px 0 0;font-size:15px}
+ .hero p:not(.start){margin:14px 0 20px}
+ .filters button{font-size:13px;padding:9px 12px}
+ #count{margin-left:4px}
+}
+@media(max-width:600px){
+ .bar{gap:6px;padding:8px}
+ .bar strong{width:calc(100% - 50px);padding-left:4px}
+ .bar a,.bar button:not(.circle){font-size:13px;padding:9px 8px}
+ #closeResume{order:-1}
+}
+@media(max-width:365px){header .brand{font-size:16px}header .brand svg{width:25px}header .btn{padding:6px 8px}}
 </style>
 </head>
 <body id="top">
 <header>
 <a href="#top" class="brand"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 2 37 12V32L20 42 3 32V12Z"/><path d="M27 16 20 12 13 16V19L27 25V28L20 32 13 28"/></svg>Sanidhya</a>
 <nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="actions"><button class="circle" id="theme" aria-label="Switch to light theme">☼</button><a class="btn" download="Sanidhya-Resume.pdf" href="/assets/Sanidhya-Resume.pdf">Resume ↗</a></div>
+<div class="actions"><button class="circle" id="theme" aria-label="Switch to light theme">☼</button><a class="btn" id="resumeLink" href="/assets/Sanidhya-Resume.pdf" aria-haspopup="dialog">Resume <svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1H10L14 5V17H2Z M10 1V6H14 M5 9H11 M5 12H10"/></svg></a></div>
 </header>
 <main>
 <section class="hero">
 <div>
-<div class="label">Software engineer &amp; research assistant</div>
+<a class="available" href="#contact"><span aria-hidden="true"></span>Open to 2027 software engineering roles</a>
 <h1>Sanidhya</h1>
 <div class="intro">I build web apps and backend services.</div>
-<p>I’m pursuing an MS in Computer Science at USC. At Conga, I built checkout flows in React, moved business logic into C# services and automated pricing workflows.</p>
+<p>I’m a computer science graduate student and research assistant at USC. At Conga, I built checkout flows in React and automated pricing workflows.</p>
+<p class="start">Available for full-time work after I graduate in <strong>May 2027</strong>.</p>
 <div class="actions"><a class="btn primary" href="#projects">View work <span>↓</span></a><a class="btn" href="https://www.youtube.com/watch?v=TOfTUvGPXs4"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1 12 7.5 1 14Z"/></svg>Video resume</a></div>
 <div class="social"><a href="https://github.com/ReallySanidhya">GitHub ↗</a><a href="https://www.linkedin.com/in/ssanidhy/">LinkedIn ↗</a><a href="mailto:reallysanidhya@gmail.com">Email ↗</a></div>
 </div>
-<div class="stage"><canvas aria-hidden="true"></canvas><button class="circle" id="motion" aria-label="Pause animation">Ⅱ</button></div>
+<div class="stage"><canvas aria-hidden="true"></canvas>
+<div class="morph" role="group" aria-label="Particle animation">
+<button id="previousShape" aria-label="Previous shape">←</button>
+<span id="shapeName">Sphere</span>
+<button id="nextShape" aria-label="Next shape">→</button>
+<button id="motion" aria-label="Pause animation">Ⅱ</button>
+</div></div>
 </section>
 <section id="projects">
 <div class="row"><h2>Selected work</h2><a href="https://github.com/ReallySanidhya?tab=repositories">All repositories ↗</a></div>
 
+<div class="filters" role="group" aria-label="Filter projects">
+<button aria-pressed="true" data-filter="all">All projects</button>
+<button aria-pressed="false" data-filter="backend">Backend &amp; APIs</button>
+<button aria-pressed="false" data-filter="data">Data &amp; ML</button>
+<button aria-pressed="false" data-filter="live">Live demos</button>
+<span role="status" id="count"></span>
+</div>
 <div class="projects">
-<article>
+<article data-kind="backend live">
 <button class="preview" aria-label="Enlarge InferGuard dashboard"><img src="/assets/inferguard.png" alt="InferGuard fleet dashboard showing three workers, request throughput and latency"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">01 / Inference reliability</div><h3>InferGuard</h3>
 <p>When an AI service slows down, is a worker offline, a setting wrong, or the queue overloaded? I built a Python service to distinguish those failures using Prometheus metrics. A Go controller checks proposed repairs before they run.</p>
@@ -175,7 +246,7 @@ nav{gap:8px;font-size:13px}
 <div class="tools">Go · Python · Prometheus · Kubernetes · Argo Workflows</div>
 <div class="actions"><a href="https://reallysanidhya.github.io/InferGuard/">Live demo ↗</a><a href="https://github.com/ReallySanidhya/InferGuard">GitHub ↗</a></div></div>
 </article>
-<article>
+<article data-kind="backend data live">
 <button class="preview retail" aria-label="Enlarge the weekly sales dashboard"><img loading="lazy" src="/assets/retail.png" alt="Retail Demand Forecasting dashboard with a weekly sales trend and four weeks of projected sales"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">02 / APIs and data pipelines</div><h3>Retail Demand Forecasting</h3>
 <p>How much will a store sell over the next four weeks? I used historical Walmart sales to build a forecasting service that accounts for recent sales trends and holidays.</p>
@@ -183,7 +254,7 @@ nav{gap:8px;font-size:13px}
 <div class="tools">Python · Flask · pandas · scikit-learn · Tableau · Render</div>
 <div class="actions"><a href="https://public.tableau.com/app/profile/sanidhya.sanidhya/viz/RetailDemandForecastingDashboard/RetailDemandForecastingDashboard?publish=yes">Live dashboard ↗</a><a href="https://retail-demand-forecasting-pmnm.onrender.com/">API ↗</a><a href="https://github.com/ReallySanidhya/retail-demand-forecasting">GitHub ↗</a></div></div>
 </article>
-<article>
+<article data-kind="backend data">
 <div class="demo">
 <div class="sample">
 <div class="mast"><b>ResearchFlow</b><span>Recorded examples</span></div>
@@ -199,7 +270,7 @@ nav{gap:8px;font-size:13px}
 <p>Try the two recorded questions and compare which lines each search method returned.</p>
 <div class="tools">Python · FastAPI · BM25 · SentenceTransformers</div></div>
 </article>
-<article>
+<article data-kind="data">
 <button class="preview" aria-label="Enlarge movie recommendations"><img src="/assets/recommender.jpg" alt="Movie recommender showing ranked movies with reasons for each pick and Like and Dislike controls"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">04 / Recommendation systems</div><h3>Personalized Movie Recommender</h3>
 <p>New users pick a few favorites to get their first recommendations. The system ranks 9,742 movies using collaborative filtering, content embeddings and popularity.</p>
@@ -236,14 +307,37 @@ nav{gap:8px;font-size:13px}
 <dt>DevOps and monitoring</dt><dd>Prometheus, Grafana, CI/CD, Git, Bitbucket, Jira</dd>
 <dt>Machine learning</dt><dd>PyTorch, scikit-learn, LangGraph, LangChain, FAISS</dd>
 </dl></section>
-<section id="contact"><h2>Let’s talk.</h2><a href="mailto:reallysanidhya@gmail.com">reallysanidhya@gmail.com ↗</a></section>
+<section id="contact"><h2>Let’s talk.</h2>
+<p>I’m looking for a full-time software engineering role starting after my May 2027 graduation.</p>
+<div class="actions"><a href="mailto:reallysanidhya@gmail.com">reallysanidhya@gmail.com ↗</a>
+<button class="btn" id="copyEmail" aria-live="polite">Copy email</button></div></section>
 </main>
+<dialog id="resume" aria-labelledby="resumeTitle">
+<div class="bar"><strong id="resumeTitle">Sanidhya’s resume</strong>
+<button id="zoom" aria-pressed="false">Zoom in</button>
+<a href="/assets/Sanidhya-Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+<a class="primary" download="Sanidhya-Resume.pdf" href="/assets/Sanidhya-Resume.pdf">Download ↓</a>
+<button class="circle" aria-label="Close resume" id="closeResume" autofocus>×</button>
+</div>
+<div class="paper" tabindex="0" role="region" aria-label="Resume page, scroll to read">
+<img alt="Sanidhya’s one-page resume with education, technical skills, experience and selected projects. Open the PDF for selectable text and links." width="1836" height="2376" loading="lazy" src="/assets/resume-page.png">
+</div>
+</dialog>
 <footer>Sanidhya <a href="#top">Back to top ↑</a></footer>
 <script>
 const theme=document.querySelector('#theme'),motion=document.querySelector('#motion');
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 let light=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
 let time=0,last=0,frame;
+const shapeNames=['Sphere','Knot','Möbius','Flower'],shapeName=document.getElementById('shapeName');
+function changeShape(step){
+ const phase=time/4.6;
+ const index=floor(phase)+(phase%1>.755?1:0);
+ time=((index+step+4)%4)*4.6+.15;
+ render();
+}
+document.getElementById('nextShape').onclick=()=>changeShape(1);
+document.getElementById('previousShape').onclick=()=>changeShape(-1);
 const {PI,sin,cos,sqrt,abs,floor,min,max,pow,hypot}=Math,T=PI*2;
 const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>min(1,max(0,x)),ease=x=>x*x*(3-2*x);
 function rotate(x,y,z,u,v){
@@ -275,6 +369,8 @@ function render(){
  c.translate(canvas.width/2,canvas.height/2);c.scale(canvas.height/520,canvas.height/520);
  const ink=(d=0,l=0)=>'hsl('+(191-33*d)+' 78% '+((light?34:62)+d*10+l)+'%)';
   const phase=t/4.6,index=floor(phase)%4,f=ease(clamp((phase%1-.51)/.49));
+  const name=shapeNames[(index+(f>.5?1:0))%4];
+  if(shapeName.textContent!==name)shapeName.textContent=name;
   const palette=Array.from({length:32},(_,i)=>ink(i/16-1,3));
   const cloud=[];
   let edge=0;
@@ -378,4 +474,75 @@ byId('show').onclick=()=>{
  byId('result').replaceChildren(link);
 };
 updateSample();
+
+const resume=byId('resume'),paper=resume.querySelector('.paper');
+function setZoom(enlarged){
+ paper.classList.toggle('zoomed',enlarged);
+ byId('zoom').textContent=enlarged?'Fit page':'Zoom in';
+ byId('zoom').setAttribute('aria-pressed',String(enlarged));
+}
+byId('resumeLink').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!resume.showModal)return;
+ e.preventDefault();
+ setZoom(false);
+ resume.showModal();
+ paper.scrollTo(0,0);
+};
+byId('closeResume').onclick=()=>resume.close();
+byId('zoom').onclick=()=>{
+ const top=paper.scrollTop/paper.scrollHeight;
+ setZoom(!paper.classList.contains('zoomed'));
+ paper.scrollTo(0,top*paper.scrollHeight);
+};
+paper.querySelector('img').onclick=e=>{
+ const x=e.offsetX/e.target.clientWidth,y=e.offsetY/e.target.clientHeight;
+ const rect=paper.getBoundingClientRect();
+ setZoom(!paper.classList.contains('zoomed'));
+ paper.scrollTo(x*paper.scrollWidth-e.clientX+rect.left,y*paper.scrollHeight-e.clientY+rect.top);
+};
+document.querySelectorAll('dialog').forEach(modal=>{
+ modal.addEventListener('click',e=>{
+  if(e.target!==modal)return;
+  const rect=modal.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)modal.close();
+ });
+});
+
+const cards=[...document.querySelectorAll('.projects article')];
+const filters=[...document.querySelectorAll('[data-filter]')];
+filters.forEach(button=>button.onclick=()=>{
+ const key=button.dataset.filter;
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ cards.forEach(card=>card.hidden=key!=='all'&&!card.dataset.kind.split(' ').includes(key));
+ byId('count').textContent=cards.filter(card=>!card.hidden).length+' of '+cards.length;
+ updateNav();
+});
+const header=document.querySelector('header'),navLinks=[...header.querySelectorAll('nav a')];
+function updateNav(){
+ const total=document.documentElement.scrollHeight-innerHeight;
+ const end=total>0&&scrollY>=total-2;
+ const current=end?navLinks.at(-1):navLinks.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=innerHeight*.35).at(-1);
+ navLinks.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ header.style.setProperty('--read',total>0?clamp(scrollY/total):0);
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
+window.addEventListener('load',updateNav);
+let copyTimeout;
+byId('copyEmail').onclick=async()=>{
+ const email=document.querySelector('#contact a');
+ try{
+  await navigator.clipboard.writeText(email.href.slice(7));
+  byId('copyEmail').textContent='Copied ✓';
+ }catch{
+  const range=document.createRange();
+  range.selectNodeContents(email);
+  range.setEnd(email.firstChild,email.href.slice(7).length);
+  const selection=getSelection();
+  selection.removeAllRanges();selection.addRange(range);
+  byId('copyEmail').textContent='Email selected';
+ }
+ clearTimeout(copyTimeout);
+ copyTimeout=setTimeout(()=>byId('copyEmail').textContent='Copy email',2200);
+};
 </script></body></html>
