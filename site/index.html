@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanidhya • Software Engineer</title>
+<meta name="description" content="Software engineer and USC computer science graduate student building web applications, backend services and data pipelines.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1014;--fg:#f4f6f6;--soft:#aebac4;--line:#283237;--accent:#8df2ce;--panel:#11191e}
+:root.light{color-scheme:light;--bg:#f7f8f5;--fg:#102428;--soft:#47585d;--line:#ced9d5;--accent:#006751;--panel:white}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main,header,footer{width:min(1180px,88%);margin:auto}
+a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s,transform .2s}
+button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,nav,.row,footer,.brand,.actions,.label{display:flex;align-items:center;gap:24px}
+header,footer,.row{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-size:20px;font-weight:650;letter-spacing:-.7px}
+.brand svg{width:35px;color:var(--accent)}
+nav{gap:34px;color:var(--soft);font-size:15px}
+.btn,.circle{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);padding:12px 20px;font-size:15px;font-weight:550;border-radius:9px}
+.btn:hover,.circle:hover{border-color:var(--accent);transform:translateY(-2px)}
+.circle{width:40px;height:40px;padding:0;border-radius:50%;font-size:21px}
+header .btn{padding:9px 17px;color:var(--fg)}
+.primary,.primary:hover{background:var(--accent);color:var(--bg)}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(54px,6vw,95px) 0}
+.label,small,.tags{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);gap:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(64px,7.8vw,108px);line-height:1.07;letter-spacing:-.075em;margin:20px 0 12px;font-weight:650}
+em{color:var(--accent);font-style:normal}
+h2{font-size:clamp(32px,3.4vw,46px);line-height:1.15;letter-spacing:-.05em;font-weight:570}
+h3{font-size:25px;letter-spacing:-.035em;line-height:1.25}
+p{color:var(--soft);max-width:54ch;margin:15px 0}
+.intro{font-size:clamp(23px,2.3vw,32px);letter-spacing:-.04em;line-height:1.3;font-weight:500}
+.hero p{font-size:18px;max-width:46ch;margin:21px 0 30px}
+.actions{gap:14px;flex-wrap:wrap}
+.social{display:flex;gap:24px;margin-top:30px;color:var(--soft);font-size:14px}
+.stage{position:relative;background:radial-gradient(ellipse,#31d7b015,transparent 68%)}
+canvas{width:100%;display:block;aspect-ratio:1.14}
+#motion{position:absolute;bottom:0;right:0;font:14px monospace}
+section:not(.hero){border-top:1px solid var(--line);padding:64px 0 78px}
+.row a,article a,footer a{font-size:15px;color:var(--accent)}
+.row a:hover,article a:hover,footer a:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:1fr 1.7fr;gap:34px}
+.entry+.entry{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+small{display:block;margin-bottom:9px}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--soft)}
+#contact a{font-size:clamp(20px,3vw,36px);letter-spacing:-.035em;color:var(--accent)}
+#contact h2{margin-bottom:24px}
+@media(max-width:920px){
+nav{gap:18px}
+.hero{grid-template-columns:60% 40%}.split{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+header{flex-wrap:wrap;height:auto;padding:18px 0;gap:17px}
+nav{order:3;width:100%;justify-content:space-between;font-size:14px}
+header .btn{padding:8px 12px}.hero{display:block;padding:48px 0 22px}
+h1{font-size:15vw}.hero p{font-size:16px}.stage{max-width:340px;margin:14px auto 0}
+.actions{gap:10px}.btn{font-size:14px;padding:12px 14px}.row{align-items:start;flex-wrap:wrap;gap:12px}
+section:not(.hero){padding:42px 0}.social{gap:18px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.projects{display:grid;gap:24px;margin-top:38px}
+article{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.preview{position:relative;display:block;width:100%;padding:clamp(16px,2.4vw,36px);background:#c8e4dc;cursor:zoom-in;align-self:stretch}
+.preview:focus-visible{outline-offset:-6px;outline-color:#07624d}
+.preview img,.sample{width:100%;display:block;border-radius:9px;box-shadow:0 12px 28px #0b254522}
+.preview img{transition:transform .25s}
+.preview:hover img{transform:translateY(-3px)}
+.preview span{position:absolute;right:12px;bottom:12px;background:#0b1014;color:white;border-radius:50%;display:grid;place-items:center;height:36px;width:36px;font-size:22px}
+.retail{background:#d5def0}
+article:last-child .preview{background:#bedae6}
+.copy{padding:clamp(22px,3.4vw,50px)}
+.copy h3{font-size:clamp(26px,2.4vw,34px);margin-top:12px}
+.copy strong{color:var(--fg);font-weight:600}
+.copy .actions{margin-top:24px;gap:22px}
+.tools{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin:18px 0 0}
+.tags{font-size:11px}
+#about img{display:block;width:min(100%,280px);aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;margin-top:26px;border-radius:16px}
+.entry p{max-width:64ch}
+.entry small{letter-spacing:1px}
+#education{margin-top:32px}
+#skills dl{margin:0}
+dt{font-weight:600}dd{color:var(--soft);margin:5px 0 20px}
+dialog{color:var(--fg);background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:16px;max-width:94vw;max-height:95vh}
+dialog::backdrop{background:#05090edb}
+dialog .row{margin-bottom:12px}
+dialog img{max-width:85vw;max-height:75vh;width:auto;display:block;border-radius:6px}
+.demo{background:#dedfd2;padding:clamp(15px,2.4vw,35px);align-self:stretch;display:grid;align-items:center}
+.sample{background:#faf9f4;color:#1e302c;padding:6%;font:14px/1.45 system-ui,sans-serif;color-scheme:light}
+.sample b{font: bold 20px Georgia,serif}
+.sample .mast{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding-bottom:14px;border-bottom:1px solid #c5cdc4}
+.sample h4{font:normal clamp(25px,2.6vw,40px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:20px 0 12px}
+.sample label{display:block;font-size:12px;font-weight:650}
+.sample .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sample select,.sample output{display:block;width:100%;min-width:0;background:white;color:#1e302c;border:1px solid #a2b1a5;border-radius:5px;margin:5px 0 12px;padding:9px;font:14px/1.4 system-ui}
+.sample select{cursor:pointer}
+.sample button{background:#205841;color:white;font-weight:550;padding:10px 14px;border-radius:6px}
+.sample a{color:#205841;text-decoration:underline;display:block;margin-top:12px;font-size:14px}
+.sample :focus-visible{outline-color:#205841}
+@media(max-width:900px){
+article{grid-template-columns:1fr}
+.preview,.demo{padding:5%}
+#about>div:first-child{display:flex;align-items:center;justify-content:space-between}
+#about img{margin:0;width:135px;aspect-ratio:1}
+}
+@media(max-width:540px){
+.sample .controls{grid-template-columns:1fr;gap:0}
+.sample .mast{flex-wrap:wrap;gap:6px}
+.sample .mast span{font-size:11px}
+.sample select{font-size:16px}
+.label{font-size:10px;letter-spacing:1px}
+header .actions{gap:7px}.brand{gap:6px;font-size:18px}
+header .btn{font-size:13px;padding:7px 9px}
+nav{gap:8px;font-size:13px}
+#about img{width:112px}
+}
+
+/* Keep the animation aligned with the introduction. */
+.hero{grid-template-columns:43% 57%;padding:38px 0 44px}
+.hero>div:first-child{position:relative;z-index:1}
+.hero p{max-width:42ch}
+.stage{width:min(49vw,775px);justify-self:center;margin-left:6%;background:radial-gradient(ellipse,#23eab21a,transparent 67%)}
+#motion{right:8%;bottom:4%}
+@media(min-width:741px){
+ .hero{grid-template-columns:43% 57%}
+ h1{font-size:min(7.1vw,98px)}
+ .hero p{max-width:min(36vw,440px)}
+}
+@media(min-width:741px) and (max-width:1040px){
+ .hero{padding:46px 0}.hero .actions{gap:8px}.hero .btn{font-size:13px;padding:10px}
+ .hero p{font-size:16px}.hero .label{font-size:10px}
+}
+@media(max-width:740px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:32px}
+ .hero>div:first-child{display:contents}
+ .stage{order:1;width:85vw;max-width:none;align-self:center;margin:6px 0}
+ .hero p,.hero .actions,.hero .social{order:2}
+ .hero p{margin:4px 0 22px}
+ .hero .social{margin-top:18px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="#top" class="brand"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 2 37 12V32L20 42 3 32V12Z"/><path d="M27 16 20 12 13 16V19L27 25V28L20 32 13 28"/></svg>Sanidhya</a>
+<nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="actions"><button class="circle" id="theme" aria-label="Switch to light theme">☼</button><a class="btn" download="Sanidhya-Resume.pdf" href="/assets/Sanidhya-Resume.pdf">Resume ↗</a></div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="label">Software engineer &amp; research assistant</div>
+<h1>Sanidhya</h1>
+<div class="intro">I build web apps and backend services.</div>
+<p>I’m pursuing an MS in Computer Science at USC. At Conga, I built checkout flows in React, moved business logic into C# services and automated pricing workflows.</p>
+<div class="actions"><a class="btn primary" href="#projects">View work <span>↓</span></a><a class="btn" href="https://www.youtube.com/watch?v=TOfTUvGPXs4"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path fill="currentColor" d="M1 1 12 7.5 1 14Z"/></svg>Video resume</a></div>
+<div class="social"><a href="https://github.com/ReallySanidhya">GitHub ↗</a><a href="https://www.linkedin.com/in/ssanidhy/">LinkedIn ↗</a><a href="mailto:reallysanidhya@gmail.com">Email ↗</a></div>
+</div>
+<div class="stage"><canvas aria-hidden="true"></canvas><button class="circle" id="motion" aria-label="Pause animation">Ⅱ</button></div>
+</section>
+<section id="projects">
+<div class="row"><h2>Selected work</h2><a href="https://github.com/ReallySanidhya?tab=repositories">All repositories ↗</a></div>
+
+<div class="projects">
+<article>
+<button class="preview" aria-label="Enlarge InferGuard dashboard"><img src="/assets/inferguard.png" alt="InferGuard fleet dashboard showing three workers, request throughput and latency"><span aria-hidden="true">⤢</span></button>
+<div class="copy"><div class="tags">01 / Inference reliability</div><h3>InferGuard</h3>
+<p>When an AI service slows down, is a worker offline, a setting wrong, or the queue overloaded? I built a Python service to distinguish those failures using Prometheus metrics. A Go controller checks proposed repairs before they run.</p>
+<p>Across 10 paired crash tests, median recovery took <strong>245 ms</strong> with an immediate restart and <strong>3.31 s</strong> with a deliberate one-second delay. The full benchmark covered 8,100 requests in 30 local trials.</p>
+<div class="tools">Go · Python · Prometheus · Kubernetes · Argo Workflows</div>
+<div class="actions"><a href="https://reallysanidhya.github.io/InferGuard/">Live demo ↗</a><a href="https://github.com/ReallySanidhya/InferGuard">GitHub ↗</a></div></div>
+</article>
+<article>
+<button class="preview retail" aria-label="Enlarge the weekly sales dashboard"><img loading="lazy" src="/assets/retail.png" alt="Retail Demand Forecasting dashboard with a weekly sales trend and four weeks of projected sales"><span aria-hidden="true">⤢</span></button>
+<div class="copy"><div class="tags">02 / APIs and data pipelines</div><h3>Retail Demand Forecasting</h3>
+<p>How much will a store sell over the next four weeks? I used historical Walmart sales to build a forecasting service that accounts for recent sales trends and holidays.</p>
+<p>I built a Flask API for single-week and multi-week forecasts. A Python script exports the predictions to a Tableau dashboard, where you can compare them with past sales.</p>
+<div class="tools">Python · Flask · pandas · scikit-learn · Tableau · Render</div>
+<div class="actions"><a href="https://public.tableau.com/app/profile/sanidhya.sanidhya/viz/RetailDemandForecastingDashboard/RetailDemandForecastingDashboard?publish=yes">Live dashboard ↗</a><a href="https://retail-demand-forecasting-pmnm.onrender.com/">API ↗</a><a href="https://github.com/ReallySanidhya/retail-demand-forecasting">GitHub ↗</a></div></div>
+</article>
+<article>
+<div class="demo">
+<div class="sample">
+<div class="mast"><b>ResearchFlow</b><span>Recorded examples</span></div>
+<h4>Ask the documentation.</h4>
+<div class="controls"><label>Target release<select id="release"><option value="v2">Pydantic 2.10.6</option><option value="v1">Pydantic 1.10.21</option></select></label>
+<label>Search method<select id="method"><option value="hybrid">Hybrid</option><option value="keyword">Keyword</option><option value="vector">Vector</option></select></label></div>
+<label>Sample question<output id="question" for="release">How do I migrate this Pydantic v1 validator to v2?</output></label>
+<button id="show">Show citation ↗</button><div id="result" aria-live="polite"></div>
+</div></div>
+<div class="copy"><div class="tags">03 / Information retrieval</div><h3>ResearchFlow</h3>
+<p>A validator that works in Pydantic v1 can need a different syntax in v2. I indexed 294 passages from two releases so each answer can cite the exact lines for the selected version.</p>
+<p>On a 40-question benchmark, hybrid search cited the expected passage for <strong>22 of 32 answerable questions</strong>, compared with 17 for vector search alone.</p>
+<p>Try the two recorded questions and compare which lines each search method returned.</p>
+<div class="tools">Python · FastAPI · BM25 · SentenceTransformers</div></div>
+</article>
+<article>
+<button class="preview" aria-label="Enlarge movie recommendations"><img src="/assets/recommender.jpg" alt="Movie recommender showing ranked movies with reasons for each pick and Like and Dislike controls"><span aria-hidden="true">⤢</span></button>
+<div class="copy"><div class="tags">04 / Recommendation systems</div><h3>Personalized Movie Recommender</h3>
+<p>New users pick a few favorites to get their first recommendations. The system ranks 9,742 movies using collaborative filtering, content embeddings and popularity.</p>
+<p>Across 595 MovieLens profiles, the model improved Hit Rate@10 from <strong>54.8% to 67.6%</strong> compared with a popularity baseline.</p>
+<div class="tools">React · FastAPI · Python · scikit-learn</div><div class="actions"><a href="https://github.com/ReallySanidhya/Personalized-Movie-Recommender">GitHub ↗</a></div></div>
+</article>
+</div></section>
+<dialog aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button class="circle" aria-label="Close preview">×</button></div><img alt=""></dialog>
+<section class="split" id="jobs"><h2>Experience</h2><div>
+<div class="entry"><small>Feb 2026 - Present</small><h3>Research Assistant · USC</h3>
+<p>I built a Python pipeline to detect frustration in WildChat conversations and ran 500+ agent simulations in parallel with Slurm to benchmark multi-turn conversations.</p>
+<p>For Athena, I implemented parts of the reasoning-action graph that connects writers’ spoken thoughts with their drafts. The system detects six types of reasoning gaps and achieved an F1 score of 0.78.</p></div>
+<div class="entry"><small>Mar 2025 - Aug 2025</small><h3>Software Developer · Conga</h3>
+<p>I built license checkout and renewal flows in React and TypeScript for a platform serving 4,000+ customers. I also migrated Salesforce Apex logic to C# services.</p>
+<p>Automating configuration, pricing and invoicing reduced manual processing effort by 32%. I added failure alerts and used Grafana and logs to diagnose production issues.</p></div>
+<div class="entry"><small>Jan 2023 - Mar 2025</small><h3>Associate Developer · Conga</h3>
+<p>I built a Salesforce-to-Snowflake data pipeline and wrote 15+ API validation suites covering 35+ workflows. I resolved 900+ customer issues, contributing to a 40% reduction in pricing incidents over six months.</p></div>
+<div class="entry"><small>Aug 2021 - Feb 2022</small><h3>Data Science Intern · Rinex</h3>
+<p>I cleaned and analyzed datasets with pandas and NumPy and visualized trends in Matplotlib.</p></div>
+</div></section>
+<section class="split" id="about"><div><h2>About me</h2><img src="/assets/sanidhya.jpg" alt="Sanidhya" loading="lazy"></div><div>
+<h3>From Bengaluru to Los Angeles</h3>
+<p>Before I moved to Los Angeles for grad school, I worked at Conga in Bengaluru. Some days I’d be building a checkout screen. Other days I’d be digging through logs and SQL queries to figure out why a customer was seeing the wrong price.</p>
+<p>At USC, I split my time between classes and research. One question I’m working on is how to spot the moment someone starts getting frustrated in a conversation with a chatbot.</p>
+<p>Outside of school, I like jamming with friends and mixing audio.</p>
+<div class="entry" id="education"><small>Aug 2025 - May 2027 (expected)</small><h3>University of Southern California</h3><p>MS in Computer Science</p><p>Coursework in algorithms, information retrieval, web search, machine learning and data science.</p></div>
+<div class="entry"><small>2019 - 2023</small><h3>MS Ramaiah University of Applied Sciences</h3><p>BTech in Computer Science and Engineering</p></div>
+</div></section>
+<section id="skills" class="split"><h2>Technical skills</h2><dl>
+<dt>Languages</dt><dd>Python, Go, Java, C#, C++, C, TypeScript, JavaScript, SQL, Bash</dd>
+<dt>Web and APIs</dt><dd>React, Node.js, FastAPI, REST APIs</dd>
+<dt>Data systems</dt><dd>PostgreSQL, MySQL, Snowflake, PySpark</dd>
+<dt>Cloud and infrastructure</dt><dd>AWS, Azure, Docker, Kubernetes, Argo Workflows, Linux</dd>
+<dt>DevOps and monitoring</dt><dd>Prometheus, Grafana, CI/CD, Git, Bitbucket, Jira</dd>
+<dt>Machine learning</dt><dd>PyTorch, scikit-learn, LangGraph, LangChain, FAISS</dd>
+</dl></section>
+<section id="contact"><h2>Let’s talk.</h2><a href="mailto:reallysanidhya@gmail.com">reallysanidhya@gmail.com ↗</a></section>
+</main>
+<footer>Sanidhya <a href="#top">Back to top ↑</a></footer>
+<script>
+const theme=document.querySelector('#theme'),motion=document.querySelector('#motion');
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let light=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
+let time=0,last=0,frame;
+const {PI,sin,cos,sqrt,abs,floor,min,max,pow,hypot}=Math,T=PI*2;
+const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>min(1,max(0,x)),ease=x=>x*x*(3-2*x);
+function rotate(x,y,z,u,v){
+ const a=x*cos(u)-z*sin(u),b=z*cos(u)+x*sin(u);
+ return [a,y*cos(v)-b*sin(v),b*cos(v)+y*sin(v)];
+}
+function ball(i,n){
+ const a=i*2.39996323,b=1-2*(i+.5)/n,r=sqrt(1-b*b);
+ return [r*cos(a),b,r*sin(a)]
+}
+const particles=Array.from({length:4200},(_,i)=>{
+ const [x,y,z]=ball(i,4200),a=T*(i%140)/140,b=T*floor(i/140)/30;
+ const k=118+46*cos(3*a)+22*cos(b),m=(i%30-14.5)*4,u=T*floor(i/30)/140;
+ const flower=142+45*cos(6*a+1.6*sin(b))*sin(b);
+ return [[x*181,y*181,z*181],[k*cos(2*a),k*sin(2*a),68*sin(3*a)+26*sin(b)],[(145+m*cos(u/2))*cos(u),(145+m*cos(u/2))*sin(u),m*sin(u/2)+28*sin(2*u)],[flower*cos(a),flower*sin(a),64*cos(b)+35*sin(6*a)]]
+});
+
+let mx=0,my=0,hover=false;
+canvas.onpointermove=e=>{
+ const r=canvas.getBoundingClientRect();
+ mx=2*(e.clientX-r.left)/r.width-1;
+ my=2*(e.clientY-r.top)/r.height-1;
+ hover=true;
+};
+canvas.onpointerleave=canvas.onpointercancel=()=>{hover=false};
+function render(){
+ const c=ctx,t=time;
+ c.save();c.clearRect(0,0,canvas.width,canvas.height);
+ c.translate(canvas.width/2,canvas.height/2);c.scale(canvas.height/520,canvas.height/520);
+ const ink=(d=0,l=0)=>'hsl('+(191-33*d)+' 78% '+((light?34:62)+d*10+l)+'%)';
+  const phase=t/4.6,index=floor(phase)%4,f=ease(clamp((phase%1-.51)/.49));
+  const palette=Array.from({length:32},(_,i)=>ink(i/16-1,3));
+  const cloud=[];
+  let edge=0;
+  for(const p of particles){
+   const a=p[index],b=p[(index+1)%4];
+   let [x,y,z]=rotate(mix(a[0],b[0],f),mix(a[1],b[1],f),mix(a[2],b[2],f),.68*sin(t*.33),.36*cos(t*.49));
+   edge=max(edge,abs(x),abs(y));
+   cloud.push([x,y,z]);
+  }
+  const gain=.89*min(1.49,244/edge);
+  for(let [x,y,z] of cloud){
+   x*=gain*1.075;y*=gain;
+   if(hover){
+    const dx=x-mx*296,dy=y-my*260,d=hypot(dx,dy);
+    const k=48*pow(clamp(1-d/92),2)/max(1,d);
+    x+=dx*k*clamp((290-abs(x))/48);y+=dy*k*clamp((254-abs(y))/48);
+   }
+   const v=clamp(.5+z/400),r=2.1+v*3.05;
+   c.fillStyle=palette[floor(31*v)];
+   if(v>.58){
+    c.globalAlpha=.055*v;c.fillRect(x-1.42*r,y-1.42*r,2.84*r,2.84*r);
+   }
+   c.globalAlpha=.36+.64*v;c.beginPath();c.arc(x,y,r*.5,0,T);c.fill();
+  }
+
+ c.restore();
+}
+function tick(now){
+ if(now-last>=32){time+=min(now-last,80)*.001;last=now;render()}
+ frame=requestAnimationFrame(tick);
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ motion.textContent=playing?'Ⅱ':'▷';
+ motion.setAttribute('aria-label',playing?'Pause animation':'Play animation');
+ if(playing&&visible) frame=requestAnimationFrame(tick);
+}
+new ResizeObserver(()=>{
+ canvas.width=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));canvas.height=Math.round(canvas.width/1.14);render()
+}).observe(canvas);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
+motion.onclick=()=>{playing=!playing;sync()};
+theme.onclick=()=>{
+ light=document.documentElement.classList.toggle('light');
+ theme.textContent=light?'☾':'☼';theme.setAttribute('aria-label','Switch to '+(light?'dark':'light')+' theme');render()
+};
+
+const dialog=document.querySelector('dialog');
+document.querySelectorAll('.preview').forEach(button=>{
+ button.onclick=()=>{
+  const img=button.querySelector('img'),large=dialog.querySelector('img');
+  large.src=img.src;large.alt=img.alt;
+  document.querySelector('#caption').textContent=button.closest('article').querySelector('h3').textContent;
+  dialog.showModal();
+ };
+});
+dialog.querySelector('button').onclick=()=>dialog.close();
+const examples={
+  "v1": {
+    "question": "How can I reuse a validator across multiple models?",
+    "keyword": {
+      "label": "1.10.21 · validators.md · lines 67-71",
+      "url": "https://github.com/pydantic/pydantic/blob/0cbba0f9774c470e8d8a2a62abb921b8cea4027d/docs/usage/validators.md#L67-L71"
+    },
+    "vector": {
+      "label": "1.10.21 · validators.md · lines 75-81",
+      "url": "https://github.com/pydantic/pydantic/blob/0cbba0f9774c470e8d8a2a62abb921b8cea4027d/docs/usage/validators.md#L75-L81"
+    },
+    "hybrid": {
+      "label": "1.10.21 · validators.md · lines 67-71",
+      "url": "https://github.com/pydantic/pydantic/blob/0cbba0f9774c470e8d8a2a62abb921b8cea4027d/docs/usage/validators.md#L67-L71"
+    }
+  },
+  "v2": {
+    "question": "How do I migrate this Pydantic v1 validator to v2?",
+    "keyword": {
+      "label": "2.10.6 · migration.md · lines 386-408",
+      "url": "https://github.com/pydantic/pydantic/blob/df05e69a8a3fb37628a0e3a33518ca0425334bc9/docs/migration.md#L386-L408"
+    },
+    "vector": {
+      "label": "2.10.6 · migration.md · lines 367-378",
+      "url": "https://github.com/pydantic/pydantic/blob/df05e69a8a3fb37628a0e3a33518ca0425334bc9/docs/migration.md#L367-L378"
+    },
+    "hybrid": {
+      "label": "2.10.6 · migration.md · lines 367-378",
+      "url": "https://github.com/pydantic/pydantic/blob/df05e69a8a3fb37628a0e3a33518ca0425334bc9/docs/migration.md#L367-L378"
+    }
+  }
+};
+const byId=id=>document.getElementById(id);
+function updateSample(){
+ byId('question').textContent=examples[byId('release').value].question;
+ byId('result').replaceChildren();
+}
+byId('release').onchange=byId('method').onchange=updateSample;
+byId('show').onclick=()=>{
+ const record=examples[byId('release').value][byId('method').value];
+ const link=document.createElement('a');
+ link.href=record.url;link.textContent='Pydantic '+record.label+' ↗';
+ link.target='_blank';link.rel='noopener';
+ byId('result').replaceChildren(link);
+};
+updateSample();
+</script></body></html>
