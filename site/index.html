@@ -247,6 +247,14 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:365px){header .brand{font-size:16px}header .brand svg{width:25px}header .btn{padding:6px 8px}}
 </style>
+<style>
+#analyticsNotice{position:fixed;z-index:9;bottom:16px;right:16px;width:min(365px,calc(100% - 32px));padding:16px 19px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px #0003}
+#analyticsNotice p{font-size:14px;margin:0 0 12px}
+#analyticsNotice .btn{padding:7px 15px;font-size:14px}
+#analyticsSettings{font-size:13px;text-decoration:underline}
+footer{flex-wrap:wrap}
+</style>
+<script defer src="/analytics.js"></script>
 </head>
 <body id="top">
 <div class="backdrop" aria-hidden="true"><canvas></canvas></div>
@@ -400,7 +408,11 @@ html:has(dialog[open]){overflow:hidden}
 <img alt="Sanidhya’s one-page resume with education, technical skills, experience and selected projects. Open the PDF for selectable text and links." width="1836" height="2376" loading="lazy" src="/assets/resume-page-2027.png">
 </div>
 </dialog>
-<footer>Sanidhya <a href="#top">Back to top ↑</a></footer>
+<aside id="analyticsNotice" aria-label="Analytics preferences" hidden>
+<p>Allow Google Analytics cookies to help me understand visits, traffic sources, and clicks on projects, links, and my resume? You can change this in the footer.</p>
+<div class="actions"><button class="btn" value="decline">Decline</button><button class="btn" value="allow">Allow analytics</button></div>
+</aside>
+<footer>Sanidhya <button hidden id="analyticsSettings">Analytics settings</button> <a href="#top">Back to top ↑</a></footer>
 <script src="/waves.js"></script>
 <script>
 const theme=document.querySelector('#theme'),motion=document.querySelector('#motion');
