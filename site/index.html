@@ -82,8 +82,30 @@ section:not(.hero){padding:42px 0}.social{gap:18px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-.projects{display:grid;gap:24px;margin-top:38px}
-article{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.projects{border-bottom:1px solid var(--line)}
+.project{width:100%;display:grid;grid-template-columns:5% 49% 1fr 5%;align-items:center;text-align:left;border-top:1px solid var(--line);padding:26px 1%;transition:background .25s,color .25s,padding .25s}
+.project small{margin:0}
+.project b{font-size:clamp(21px,2.1vw,32px);line-height:1.15;letter-spacing:-.04em;font-weight:600}
+.project span{color:var(--soft);font-size:14px}
+.project em{font:30px/1 Arial;justify-self:end;color:inherit;transition:transform .25s}
+.project:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--fg);color:var(--bg);padding-inline:2%}
+.project:is(:hover,:focus-visible,[aria-expanded=true]) span{color:inherit;opacity:.8}
+.project:is(:hover,:focus-visible,[aria-expanded=true]) small{color:#006751}
+.light .project:is(:hover,:focus-visible,[aria-expanded=true]) small{color:#8df2ce}
+.project[aria-expanded=true] em{transform:rotate(45deg)}
+.floating{pointer-events:none;position:fixed;top:0;left:0;width:min(26vw,400px);z-index:3;display:none;filter:drop-shadow(0 12px 24px #0004)}
+.floating img{width:100%;display:block;border-radius:8px}
+.floating .sample{font-size:12px}
+.floating .sample .controls{grid-template-columns:1fr;gap:0}
+.floating .sample h4{font-size:24px}
+@media(max-width:740px){
+ .project{grid-template-columns:9% 1fr 8%;row-gap:7px;padding-block:19px}
+ .project em{grid-column:3;grid-row:1;font-size:24px}
+ .project span{grid-column:2;font-size:13px}
+}
+.copy h3{display:none}
+.detail{margin:20px 0 32px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 .preview{position:relative;display:block;width:100%;padding:clamp(16px,2.4vw,36px);background:#c8e4dc;cursor:zoom-in;align-self:stretch}
 .preview:focus-visible{outline-offset:-6px;outline-color:#07624d}
 .preview img,.sample{width:100%;display:block;border-radius:9px;box-shadow:0 12px 28px #0b254522}
@@ -93,7 +115,6 @@ article{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:1px
 .retail{background:#d5def0}
 article:last-child .preview{background:#bedae6}
 .copy{padding:clamp(22px,3.4vw,50px)}
-.copy h3{font-size:clamp(26px,2.4vw,34px);margin-top:12px}
 .copy strong{color:var(--fg);font-weight:600}
 .copy .actions{margin-top:24px;gap:22px}
 .tools{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin:18px 0 0}
@@ -101,7 +122,17 @@ article:last-child .preview{background:#bedae6}
 #about img{display:block;width:min(100%,280px);aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;margin-top:26px;border-radius:16px}
 .entry p{max-width:64ch}
 .entry small{letter-spacing:1px}
-#education{margin-top:32px}
+.school{display:flex;align-items:center;gap:16px;align-self:start}
+.school img{width:clamp(46px,5vw,64px);height:auto}
+.school h2{font-size:clamp(29px,2.9vw,39px)}
+#usc ul{margin:0;padding:0;list-style:none}
+#usc li{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:baseline;font-size:clamp(16px,1.4vw,21px)}
+#usc li+li{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+#usc code{font:14px ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--accent)}
+#usc small{margin:5px 0 0;font-size:11px;color:var(--soft)}
+@media(max-width:540px){#usc li{grid-template-columns:74px 1fr}#usc code{font-size:12px}}
+@media(min-width:741px) and (max-width:960px){nav{font-size:13px;gap:12px}header{gap:12px}header .actions{gap:8px}}
+@media(max-width:540px){header nav{font-size:clamp(11px,3.25vw,13px);gap:5px}}
 #skills dl{margin:0}
 dt{font-weight:600}dd{color:var(--soft);margin:5px 0 20px}
 dialog{color:var(--fg);background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:16px;max-width:94vw;max-height:95vh}
@@ -121,7 +152,7 @@ dialog img{max-width:85vw;max-height:75vh;width:auto;display:block;border-radius
 .sample a{color:#205841;text-decoration:underline;display:block;margin-top:12px;font-size:14px}
 .sample :focus-visible{outline-color:#205841}
 @media(max-width:900px){
-article{grid-template-columns:1fr}
+.detail{grid-template-columns:minmax(0,1fr)}
 .preview,.demo{padding:5%}
 #about>div:first-child{display:flex;align-items:center;justify-content:space-between}
 #about img{margin:0;width:135px;aspect-ratio:1}
@@ -182,8 +213,6 @@ nav a[aria-current]{color:var(--accent)}
 .filters button[aria-pressed=true]{color:var(--bg);background:var(--accent)}
 #count{margin-left:auto;font-size:14px;color:var(--soft)}
 .projects{margin-top:20px}
-article{transition:border-color .25s}
-article:hover,article:focus-within{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 html:has(dialog[open]){overflow:hidden}
 #resume{padding:0;width:min(960px,95vw);max-width:95vw;max-height:92dvh}
 #resume[open]{display:flex;flex-direction:column}
@@ -199,7 +228,7 @@ html:has(dialog[open]){overflow:hidden}
  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #54dcaa25}55%{box-shadow:0 0 0 7px #54dcaa08}}
  @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
  .available span{animation:pulse 2.6s ease-in-out 3}
- dialog[open],article:not([hidden]){animation:enter .32s ease-out}
+ dialog[open],.detail:not([hidden]){animation:enter .32s ease-out}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 @media(max-width:740px){
@@ -223,7 +252,7 @@ html:has(dialog[open]){overflow:hidden}
 <div class="backdrop" aria-hidden="true"><canvas></canvas></div>
 <header>
 <a href="#top" class="brand"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 2 37 12V32L20 42 3 32V12Z"/><path d="M27 16 20 12 13 16V19L27 25V28L20 32 13 28"/></svg>Sanidhya</a>
-<nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav><a href="#projects">Projects</a><a href="#jobs">Experience</a><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 <div class="actions"><button class="circle" id="theme" aria-label="Switch to light theme">☼</button><a class="btn" id="resumeLink" href="/assets/Sanidhya-Resume.pdf" aria-haspopup="dialog">Resume <svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1H10L14 5V17H2Z M10 1V6H14 M5 9H11 M5 12H10"/></svg></a></div>
 </header>
 <main>
@@ -256,22 +285,25 @@ html:has(dialog[open]){overflow:hidden}
 </div>
 <div class="projects">
 <article data-kind="backend live">
+<button class="project" aria-expanded="false" aria-controls="detail0"><small>01</small><b>InferGuard</b><span>Monitor inference workers and test repairs</span><em aria-hidden="true">+</em></button><div class="detail" id="detail0" hidden>
 <button class="preview" aria-label="Enlarge InferGuard dashboard"><img src="/assets/inferguard.png" alt="InferGuard fleet dashboard showing three workers, request throughput and latency"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">01 / Inference reliability</div><h3>InferGuard</h3>
 <p>When an AI service slows down, is a worker offline, a setting wrong, or the queue overloaded? I built a Python service to distinguish those failures using Prometheus metrics. A Go controller checks proposed repairs before they run.</p>
 <p>Across 10 paired crash tests, median recovery took <strong>245 ms</strong> with an immediate restart and <strong>3.31 s</strong> with a deliberate one-second delay. The full benchmark covered 8,100 requests in 30 local trials.</p>
 <div class="tools">Go · Python · Prometheus · Kubernetes · Argo Workflows</div>
 <div class="actions"><a href="https://reallysanidhya.github.io/InferGuard/">Live demo ↗</a><a href="https://github.com/ReallySanidhya/InferGuard">GitHub ↗</a></div></div>
-</article>
+</div></article>
 <article data-kind="backend data live">
+<button class="project" aria-expanded="false" aria-controls="detail1"><small>02</small><b>Retail Demand Forecasting</b><span>Forecast four weeks of store sales</span><em aria-hidden="true">+</em></button><div class="detail" id="detail1" hidden>
 <button class="preview retail" aria-label="Enlarge the weekly sales dashboard"><img loading="lazy" src="/assets/retail.png" alt="Retail Demand Forecasting dashboard with a weekly sales trend and four weeks of projected sales"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">02 / APIs and data pipelines</div><h3>Retail Demand Forecasting</h3>
 <p>How much will a store sell over the next four weeks? I used historical Walmart sales to build a forecasting service that accounts for recent sales trends and holidays.</p>
 <p>I built a Flask API for single-week and multi-week forecasts. A Python script exports the predictions to a Tableau dashboard, where you can compare them with past sales.</p>
 <div class="tools">Python · Flask · pandas · scikit-learn · Tableau · Render</div>
 <div class="actions"><a href="https://public.tableau.com/app/profile/sanidhya.sanidhya/viz/RetailDemandForecastingDashboard/RetailDemandForecastingDashboard?publish=yes">Live dashboard ↗</a><a href="https://retail-demand-forecasting-pmnm.onrender.com/">API ↗</a><a href="https://github.com/ReallySanidhya/retail-demand-forecasting">GitHub ↗</a></div></div>
-</article>
+</div></article>
 <article data-kind="backend data">
+<button class="project" aria-expanded="false" aria-controls="detail2"><small>03</small><b>ResearchFlow</b><span>Search documentation by release</span><em aria-hidden="true">+</em></button><div class="detail" id="detail2" hidden>
 <div class="demo">
 <div class="sample">
 <div class="mast"><b>ResearchFlow</b><span>Recorded examples</span></div>
@@ -286,14 +318,15 @@ html:has(dialog[open]){overflow:hidden}
 <p>On a 40-question benchmark, hybrid search cited the expected passage for <strong>22 of 32 answerable questions</strong>, compared with 17 for vector search alone.</p>
 <p>Try the two recorded questions and compare which lines each search method returned.</p>
 <div class="tools">Python · FastAPI · BM25 · SentenceTransformers</div></div>
-</article>
+</div></article>
 <article data-kind="data">
+<button class="project" aria-expanded="false" aria-controls="detail3"><small>04</small><b>Personalized Movie Recommender</b><span>Rank movies from a few favorites</span><em aria-hidden="true">+</em></button><div class="detail" id="detail3" hidden>
 <button class="preview" aria-label="Enlarge movie recommendations"><img src="/assets/recommender.jpg" alt="Movie recommender showing ranked movies with reasons for each pick and Like and Dislike controls"><span aria-hidden="true">⤢</span></button>
 <div class="copy"><div class="tags">04 / Recommendation systems</div><h3>Personalized Movie Recommender</h3>
 <p>New users pick a few favorites to get their first recommendations. The system ranks 9,742 movies using collaborative filtering, content embeddings and popularity.</p>
 <p>Across 595 MovieLens profiles, the model improved Hit Rate@10 from <strong>54.8% to 67.6%</strong> compared with a popularity baseline.</p>
 <div class="tools">React · FastAPI · Python · scikit-learn</div><div class="actions"><a href="https://github.com/ReallySanidhya/Personalized-Movie-Recommender">GitHub ↗</a></div></div>
-</article>
+</div></article>
 </div></section>
 <dialog aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button class="circle" aria-label="Close preview">×</button></div><img alt=""></dialog>
 <section class="split" id="jobs">
@@ -321,9 +354,27 @@ html:has(dialog[open]){overflow:hidden}
 <p>Before I moved to Los Angeles for grad school, I worked at Conga in Bengaluru. Some days I’d be building a checkout screen. Other days I’d be digging through logs and SQL queries to figure out why a customer was seeing the wrong price.</p>
 <p>At USC, I split my time between classes and research. One question I’m working on is how to spot the moment someone starts getting frustrated in a conversation with a chatbot.</p>
 <p>Outside of school, I like jamming with friends and mixing audio.</p>
-<div class="entry" id="education"><small>Aug 2025 - May 2027 (expected)</small><h3>University of Southern California</h3><p>MS in Computer Science</p><p>Coursework in algorithms, information retrieval, web search, machine learning and data science.</p></div>
-<div class="entry"><small>2019 - 2023</small><h3>MS Ramaiah University of Applied Sciences</h3><p>BTech in Computer Science and Engineering</p></div>
 </div></section>
+<section class="split" id="education">
+<h2>Education</h2>
+<div>
+<div class="entry"><small>Aug 2025 - May 2027 (expected)</small><h3>University of Southern California</h3><p>Master of Science in Computer Science</p></div>
+<div class="entry"><small>2019 - 2023</small><h3>MS Ramaiah University of Applied Sciences</h3><p>Bachelor of Technology in Computer Science and Engineering</p></div>
+</div>
+</section>
+<section class="split" id="usc">
+<div class="school"><img loading="lazy" src="/assets/trojan.png" alt="USC Trojans helmet" width="60" height="60"><h2>USC coursework</h2></div>
+<ul>
+<li><code>CSCI 570</code><span>Analysis of Algorithms</span></li>
+<li><code>CSCI 572</code><span>Information Retrieval and Web Search Engines</span></li>
+<li><code>CSCI 585</code><span>Database Systems</span></li>
+<li><code>DSCI 552</code><span>Machine Learning for Data Science</span></li>
+<li><code>CSCI 544</code><span>Applied Natural Language Processing</span></li>
+<li><code>CSCI 566</code><span>Deep Learning and Its Applications</span></li>
+<li><code>CSCI 587</code><span>Geospatial Data Analysis</span></li>
+<li><code>CSCI 526</code><span>Advanced Mobile Devices and Game Consoles<small>Registered for Spring 2027</small></span></li>
+</ul>
+</section>
 <section id="skills" class="split"><h2>Technical skills</h2><dl>
 <dt>Languages</dt><dd>Python, Go, Java, C#, C++, C, TypeScript, JavaScript, SQL, Bash</dd>
 <dt>Web and APIs</dt><dd>React, Node.js, FastAPI, REST APIs</dd>
@@ -332,11 +383,12 @@ html:has(dialog[open]){overflow:hidden}
 <dt>DevOps and monitoring</dt><dd>Prometheus, Grafana, CI/CD, Git, Bitbucket, Jira</dd>
 <dt>Machine learning</dt><dd>PyTorch, scikit-learn, LangGraph, LangChain, FAISS</dd>
 </dl></section>
-<section id="contact"><h2>Let’s talk.</h2>
-<p>I’m looking for a full-time software engineering role starting after my May 2027 graduation.</p>
+<section id="contact"><h2>Contact</h2>
+<p>I’m available for full-time software engineering roles after I graduate in May 2027.</p>
 <div class="actions"><a href="mailto:reallysanidhya@gmail.com">reallysanidhya@gmail.com ↗</a>
 <button class="btn" id="copyEmail" aria-live="polite">Copy email</button></div></section>
 </main>
+<div class="floating" aria-hidden="true" inert></div>
 <dialog id="resume" aria-labelledby="resumeTitle">
 <div class="bar"><strong id="resumeTitle">Sanidhya’s resume</strong>
 <button id="zoom" aria-pressed="false">Zoom in</button>
@@ -537,8 +589,37 @@ document.querySelectorAll('dialog').forEach(modal=>{
 });
 
 const cards=[...document.querySelectorAll('.projects article')];
+const floating=document.querySelector('.floating');
+function hidePreview(){floating.style.display='none';floating.replaceChildren()}
+for(const card of cards){
+ const trigger=card.querySelector('.project'),detail=card.querySelector('.detail');
+ trigger.addEventListener('click',()=>{
+   hidePreview();
+   detail.hidden=!detail.hidden;
+   trigger.setAttribute('aria-expanded',String(!detail.hidden));
+   updateNav();
+ });
+ trigger.onpointermove=e=>{
+   if(!detail.hidden||e.pointerType!=='mouse'||innerWidth<960||motionPreference.matches)return;
+   if(!floating.firstChild){
+     const ghost=detail.querySelector('img,.sample').cloneNode(true);
+     ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+     if(ghost.tagName==='IMG')ghost.loading='eager';
+     floating.replaceChildren(ghost);
+     floating.style.display='block';
+   }
+   const y=e.clientY>floating.offsetHeight+42?e.clientY-floating.offsetHeight-35:e.clientY+40;
+   const x=Math.min(innerWidth-floating.offsetWidth-30,Math.max(20,e.clientX-70));
+   floating.style.transform='translate('+x+'px,'+Math.max(86,Math.min(y,innerHeight-floating.offsetHeight-22))+'px) rotate(-3deg)';
+ };
+ trigger.onpointerleave=hidePreview;
+ trigger.onblur=hidePreview;
+}
+window.addEventListener('scroll',hidePreview,{passive:true});
+window.addEventListener('resize',hidePreview);
 const filters=[...document.querySelectorAll('[data-filter]')];
 filters.forEach(button=>button.onclick=()=>{
+ hidePreview();
  const key=button.dataset.filter;
  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  cards.forEach(card=>card.hidden=key!=='all'&&!card.dataset.kind.split(' ').includes(key));
