@@ -4,8 +4,10 @@
   "buildCommand": "",
   "outputDirectory": "site",
   "redirects": [
+    { "source": "/assets/Sanidhya-Resume.pdf", "destination": "/assets/Sanidhya-Resume-2027.pdf", "permanent": false },
+    { "source": "/assets/resume-page.png", "destination": "/assets/resume-page-2027.png", "permanent": false },
     { "source": "/redesign.html", "destination": "/", "permanent": false },
-    { "source": "/MyResume.pages.pdf", "destination": "/assets/Sanidhya-Resume.pdf", "permanent": false }
+    { "source": "/MyResume.pages.pdf", "destination": "/assets/Sanidhya-Resume-2027.pdf", "permanent": false }
   ],
   "headers": [
     { "source": "/sw.js", "headers": [
